@@ -143,12 +143,15 @@ def parse_yrp_buffer(buf):
 
 def main():
     parser = argparse.ArgumentParser(description="Extrai JSON de replays EDOPro")
-    parser.add_argument("file", help="Caminho para o arquivo .yrpX / .yrp1")
+    parser.add_argument("--file", help="Caminho para o arquivo .yrpX / .yrp1")
     args = parser.parse_args()
 
     try:
-        with open(args.file, "rb") as f:
-            buf = f.read()
+        if args.file:
+            with open(args.file, "rb") as f:
+                buf = f.read()
+        else:
+            buf = sys.stdin.buffer.read()
         result = parse_yrp_buffer(buf)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except Exception as e:
